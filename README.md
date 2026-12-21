@@ -2,6 +2,10 @@
 
 Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **27 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
 
+## Personal machine setup
+
+Use the [personal profiles](personal/SETUP.md) to keep your own setup tied to this checkout and separate from shared client settings.
+
 ## Start with a project
 
 The installer uses Python 3.9 or later and its standard library. From this directory, preview the files first, then add `--apply` to write them.
