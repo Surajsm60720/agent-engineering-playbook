@@ -1,0 +1,25 @@
+{
+  "run_id": "example-preference-run",
+  "title": "Example: Verify a saved preference",
+  "revision": "example-candidate",
+  "judge": {
+    "verdict": "blocked",
+    "summary": "Illustration only. No project checks ran."
+  },
+  "cases": [
+    {
+      "id": "AC-01",
+      "feature": "Preference persists",
+      "steps": ["Open the preferences screen with a test account.", "Change the preference, save, and reopen the screen."],
+      "expected": "The new setting is retained and shown as selected.",
+      "evidence": ["Link the automated check or a local run artifact here."]
+    },
+    {
+      "id": "AC-02",
+      "feature": "Trace the acceptance claim",
+      "steps": ["Find AC-01 in the run evaluation suite.", "Compare the test output and judge claim against the reported candidate."],
+      "expected": "The acceptance requirement, tested revision, result, and reported evidence agree.",
+      "evidence": []
+    }
+  ]
+}

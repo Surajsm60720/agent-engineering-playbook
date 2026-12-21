@@ -1,0 +1,45 @@
+{
+  "core": [
+    "karpathy-guidelines",
+    "plan-vertical-slices",
+    "design-module-boundaries",
+    "diagnose-regression",
+    "test-driven-development",
+    "run-regression-review",
+    "review-change-impact",
+    "coordinate-reviewers",
+    "maintain-context-wiki",
+    "record-engineering-decisions",
+    "harden-agent-workflow",
+    "structure-technical-docs",
+    "verify-app-workflows"
+  ],
+  "interface": [
+    "design-interface",
+    "design-public-sites",
+    "design-motion",
+    "review-ui-ux"
+  ],
+  "systems": [
+    "evolve-data-contracts",
+    "verify-state-model"
+  ],
+  "delivery": [
+    "review-release-readiness",
+    "audit-test-suite",
+    "validate-benchmark",
+    "audit-ci-performance"
+  ],
+  "swift": [
+    "swift-engineering"
+  ],
+  "typescript": [
+    "typescript-engineering"
+  ],
+  "ai": [
+    "validate-ai-features"
+  ],
+  "workhorse": [
+    "workhorse"
+  ]
+}

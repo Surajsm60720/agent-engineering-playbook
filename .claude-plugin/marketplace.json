@@ -1,0 +1,14 @@
+{
+  "name": "personal-workflows",
+  "plugins": [
+    {
+      "name": "personal-engineering",
+      "source": "./plugins/personal-engineering",
+      "description": "Cross-stack engineering, UI design, testing, and review workflows."
+    }
+  ],
+  "owner": {
+    "name": "Personal Workflows"
+  },
+  "description": "Portable engineering skills and reviewer roles."
+}

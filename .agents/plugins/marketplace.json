@@ -1,0 +1,13 @@
+{
+  "name": "personal-workflows",
+  "plugins": [
+    {
+      "name": "personal-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal-engineering"
+      },
+      "description": "Cross-stack engineering, UI design, testing, and review workflows."
+    }
+  ]
+}
