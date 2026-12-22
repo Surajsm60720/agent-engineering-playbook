@@ -35,7 +35,7 @@ Record each row as pending until it has actual evidence. Use a test that can fai
 
 Use **five concurrent child agents by default** for work that benefits from it. **Seven is the ceiling** for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.
 
-Give each worker the task ID, owned paths or isolated worktree, starting revision, contract, acceptance IDs, allowed actions, focused check, and expected handoff. Shared contracts need one owner. Use isolated fixtures or devices where tests can interfere. Workers implement and test their slices, report revisions and evidence, and leave unrelated work intact. Only the orchestrator dispatches children.
+Give each worker the task ID, owned paths or isolated worktree, starting revision, contract, acceptance IDs, allowed actions, focused check, and expected handoff. Pass only the context the lane needs, including specific files and evidence links. Avoid copying the full orchestrator transcript. Shared contracts need one owner. Use isolated fixtures or devices where tests can interfere. Workers implement and test their slices, report revisions and evidence, and leave unrelated work intact. Only the orchestrator dispatches children.
 
 Integrate dependency-ready slices as they come back. Record the integrated candidate revision or, for uncommitted changes, an exact snapshot identifier. Local checkpoints are useful when authorized. Keep the release gate tied to the candidate that will actually be delivered.
 

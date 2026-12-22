@@ -1,6 +1,6 @@
 # Agent Engineering Playbook
 
-Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **30 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
+Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **33 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
 
 ## Personal machine setup
 
@@ -27,6 +27,7 @@ Repeat `--host` to support several clients. Codex and Cursor desktop share `.age
 | Systems | Data migrations and formal verification of application state |
 | Delivery | Release checks, test audits, benchmarks, and CI tuning |
 | AI | Feature evals, latency, caching, and cost |
+| Context | Local checkpoints, fresh-session handoffs, and usage diagnosis |
 | Workhorse | Parallel implementation, independent verification, release judging, and offline manual review |
 
 Use `--pack all` to install the whole library. Add new skills under `plugins/personal-engineering/skills/<name>/SKILL.md`, assign each to a pack in [packs.json](packs.json), and run the package tests. Edit role definitions in `tools/role-data.json` and regenerate their host adapters with `python3 tools/sync_roles.py --write`.
@@ -43,6 +44,8 @@ Use the plugin for the whole bundle. Use the project installer for a smaller sel
 | Generic LLM | Supply `templates/AGENTS.md`, the selected skill and role files, and the relevant project facts. Use separate passes if the host has no delegation tool. Agent Plugins clients can load `plugins/personal-engineering`. |
 
 Review the active skill inventory before adding it alongside a similar library. Host permissions govern tool and agent access.
+
+The personal profiles include the [context and usage standard](personal/CONTEXT.md). See [client invocation](personal/SETUP.md#checkpoint-resume-and-audit) to use it.
 
 ## Use Workhorse for complex implementation
 

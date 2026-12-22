@@ -31,9 +31,10 @@ class PersonalSetupTests(unittest.TestCase):
             SETUP.prepare(state)
             SETUP.prepare(state)
             for name in ("codex/.codex", "cursor/.grok", "cursor/.cursor"):
-                skill = state / name / "skills/workhorse"
-                self.assertTrue(skill.is_symlink())
-                self.assertEqual(skill.resolve(), SETUP.PLUGIN / "skills/workhorse")
+                for workflow in ("workhorse", "checkpoint", "resume-work", "context-audit"):
+                    skill = state / name / "skills" / workflow
+                    self.assertTrue(skill.is_symlink())
+                    self.assertEqual(skill.resolve(), SETUP.PLUGIN / "skills" / workflow)
             for name in ("codex/.codex/AGENTS.override.md", "claude/.claude/CLAUDE.md",
                          "cursor/.grok/AGENTS.md", "cursor/.cursor/rules/personal-engineering.md"):
                 self.assertEqual((state / name).resolve(), SETUP.GUIDE)

@@ -42,6 +42,11 @@
   "ai": [
     "validate-ai-features"
   ],
+  "context": [
+    "checkpoint",
+    "resume-work",
+    "context-audit"
+  ],
   "workhorse": [
     "workhorse"
   ]
