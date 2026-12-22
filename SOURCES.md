@@ -14,3 +14,5 @@ This package contains original skill text adapted from publicly described workfl
 The portable manifest uses Agent Plugins 1.0 for compatibility with the tested Codex client. Native manifests expose the host-specific capabilities separately. [Agent Plugins schemas](https://agent-plugins.org/schemas)
 
 This package is prepared for local personal use. Review publication rights and marketplace requirements before distributing it.
+
+The Interface pack provides three portable design skills inspired by [Impeccable](https://github.com/pbakaus/impeccable), the existing local Unslop Anything workflow, and the existing local Taste Skill. Their adapters use the same design methods without vendoring platform hooks, detectors, or asset libraries.

@@ -105,6 +105,14 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue((project / base / "agents" / f"workhorse-judge{suffix}").is_file())
             self.assertFalse((project / ".agents/skills/swift-engineering").exists())
 
+    def test_interface_pack_installs_standalone_design_workflows(self):
+        with TemporaryDirectory() as temp:
+            project = Path(temp)
+            result = setup(project, "--host", "codex", "--pack", "interface", "--apply")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ("impeccable", "unslop-anything", "design-taste-frontend"):
+                self.assertTrue((project / ".agents/skills" / name / "SKILL.md").is_file())
+
     def test_conflict_leaves_all_other_paths_unwritten(self):
         with TemporaryDirectory() as temp:
             project = Path(temp)

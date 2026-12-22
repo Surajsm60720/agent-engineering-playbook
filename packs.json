@@ -18,7 +18,10 @@
     "design-interface",
     "design-public-sites",
     "design-motion",
-    "review-ui-ux"
+    "review-ui-ux",
+    "impeccable",
+    "unslop-anything",
+    "design-taste-frontend"
   ],
   "systems": [
     "evolve-data-contracts",

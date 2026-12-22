@@ -1,6 +1,6 @@
 # Agent Engineering Playbook
 
-Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **27 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
+Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **30 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
 
 ## Personal machine setup
 
@@ -21,7 +21,7 @@ Repeat `--host` to support several clients. Codex and Cursor desktop share `.age
 | Pack | When to add it |
 | --- | --- |
 | Core, always included | Scope, planning, contracts, debugging, test-first work, QA, regression, coordination, context, and handoff |
-| Interface | New product UI, public sites, motion, rendered UX, and accessibility |
+| Interface | Product UI, public sites, motion, UI/UX review, Impeccable, Unslop Anything, and Taste Skill |
 | Swift | Swift and native Apple platform work |
 | TypeScript | Web, Node, and cross-package TypeScript |
 | Systems | Data migrations and formal verification of application state |
