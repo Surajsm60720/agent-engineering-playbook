@@ -61,3 +61,11 @@ Add `--pack workhorse` to a project install, or use the skill from the full plug
 See [workflow examples](WORKFLOWS.md), [source notes](SOURCES.md), and the [validation report](validation/RESULTS.md). Run local package checks with `python3 -m unittest discover -s validation -v`.
 
 [Agent Skills specification](https://agentskills.io/specification) · [Codex plugins](https://learn.chatgpt.com/docs/plugins) · [Claude plugin reference](https://code.claude.com/docs/en/plugins/manifest-reference) · [Cursor plugin format](https://cursor.com/docs/plugins/building)
+
+## Check agent decisions
+
+Run `python3 plugins/personal-engineering/skills/harden-agent-workflow/evals.py` to generate a brief for a fresh session with the context and Workhorse packs. Follow the [scoring instructions](plugins/personal-engineering/skills/harden-agent-workflow/SKILL.md#replay-agent-decisions). Use context-audit for tool delays and Workhorse for workload-based concurrency limits.
+
+## Preview or deploy the showcase
+
+Run `python3 tools/build_catalog.py` after changing packs, skill descriptions, roles or the examples in `tools/skill_examples.json`. Preview with `python3 -m http.server 8479 --bind 127.0.0.1 --directory site`. Publish the contents of `site/` as static files. The catalog contains public summaries and the font license travels with the site.

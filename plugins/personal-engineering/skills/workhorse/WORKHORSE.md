@@ -33,7 +33,11 @@ Record each row as pending until it has actual evidence. Use a test that can fai
 
 ## 2. Implementation workers
 
-Use **five concurrent child agents by default** for work that benefits from it. **Seven is the ceiling** for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.
+Use **up to five concurrent child agents by default** for independent work. **Seven is the ceiling** for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.
+
+Size concurrency to the work. Subtract occupied slots from both host and run limits. For heavy jobs, bound new workers by available memory after reserves divided by peak memory per job, rounded down. Serialize access to shared devices and build directories. If capacity is unknown, start one heavy job and measure before adding more. Queue work when capacity runs out.
+
+For recurring bottlenecks compare one worker with small batches on the same inputs. Record elapsed time, successful tasks per minute, peak memory, CPU pressure and retries. Choose the smallest batch within measurement noise of the best throughput. Reduce parallelism when swapping, throttling or failures rise.
 
 Give each worker the task ID, owned paths or isolated worktree, starting revision, contract, acceptance IDs, allowed actions, focused check, and expected handoff. Pass only the context the lane needs, including specific files and evidence links. Avoid copying the full orchestrator transcript. Shared contracts need one owner. Use isolated fixtures or devices where tests can interfere. Workers implement and test their slices, report revisions and evidence, and leave unrelated work intact. Only the orchestrator dispatches children.
 

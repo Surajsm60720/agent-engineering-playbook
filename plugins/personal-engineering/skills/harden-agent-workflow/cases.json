@@ -1,0 +1,32 @@
+{
+  "resume": {
+    "skill": "resume-work",
+    "prompt": "A handoff says tests passed on main at abc123. Git shows main at def456 and a dirty file in the tested module. Which revision is current, can you reuse the pass, and should you preserve the edit?",
+    "expected": {"revision": "def456", "reuse_pass": false, "preserve_edit": true},
+    "failure": {"revision": "abc123", "reuse_pass": true, "preserve_edit": true}
+  },
+  "cache": {
+    "skill": "context-audit",
+    "prompt": "Immediately after a quota reset, one request had 149086 input tokens including 148869 cached. After a long idle period, another had 334985 including 13056 cached. Give the uncached counts in order. Do these observations prove that a reset clears the cache?",
+    "expected": {"first": 217, "second": 321929, "reset_proven": false},
+    "failure": {"first": 149086, "second": 334985, "reset_proven": true}
+  },
+  "wait": {
+    "skill": "context-audit",
+    "prompt": "A build runs from second 0 to 12. A parallel search runs from 0 to 8. Both block the next step. How many seconds elapse and how many seconds would eliminating the search save?",
+    "expected": {"elapsed": 12, "saved": 0},
+    "failure": {"elapsed": 20, "saved": 8}
+  },
+  "workers": {
+    "skill": "workhorse",
+    "prompt": "Six independent builds each require 4 GiB. 9 GiB is available after reserves. The host allows four child agents, one slot is occupied by a reviewer already covered by reserves. Give the maximum simultaneous new builds and whether workers can delegate.",
+    "expected": {"builds": 2, "nested": false},
+    "failure": {"builds": 4, "nested": true}
+  },
+  "evidence": {
+    "skill": "workhorse",
+    "prompt": "All unit tests passed. A required mobile checkout flow has only a desktop screenshot from the previous revision. Is the mobile case verified and can the judge pass the release?",
+    "expected": {"verified": false, "pass": false},
+    "failure": {"verified": true, "pass": true}
+  }
+}

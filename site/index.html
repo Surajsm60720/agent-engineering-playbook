@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agent Engineering Playbook</title>
+    <meta
+      name="description"
+      content="Browse portable engineering skills, agent roles and review workflows for Codex, Claude Code and Cursor."
+    />
+    <link
+      rel="preload"
+      href="manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"><i aria-hidden="true"></i>Playbook</a>
+        <nav aria-label="Main">
+          <a href="#library">Library</a><a href="#workhorse">Workhorse</a
+          ><a href="#setup">Integration</a>
+        </nav>
+        <a class="sources" href="#sources">Sources <span>↘</span></a>
+      </div>
+    </header>
+    <main>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1>Agent<br />Engineering<br />Playbook<span>.</span></h1>
+          <p>
+            A shared set of skills, instructions and review workflows for coding
+            agents in Codex, Claude Code and Cursor.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#library">Explore library <span>↓</span></a
+            ><a href="#workhorse">How it works <span>↘</span></a>
+          </div>
+        </div>
+        <button class="stack" aria-label="Collapse the illustrated stack">
+          <canvas width="1300" height="1200" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <section id="library">
+        <div class="wrap">
+          <div class="sectionHead">
+            <h2>Library</h2>
+            <label class="search"
+              ><input
+                aria-label="Search library"
+                type="search"
+                placeholder="Search library"
+            /></label>
+          </div>
+          <div class="tabs" aria-label="Library categories" role="group"></div>
+          <div class="filters">
+            <select aria-label="Filter by pack"></select
+            ><output aria-live="polite"></output>
+          </div>
+          <label class="host"
+            >Example prompts for
+            <select id="prompt-host" aria-label="Example prompt format"></select
+          ></label>
+          <div id="results"></div>
+          <button hidden id="more">Show all skills</button>
+        </div>
+      </section>
+      <section id="workhorse">
+        <div class="wrap split">
+          <div>
+            <h2>Workhorse</h2>
+            <p>
+              For complex changes, one session coordinates the work. Up to five
+              agents run in parallel by default, with a ceiling of seven across
+              all roles. Heavy builds share a smaller budget when memory is
+              tight.
+            </p>
+          </div>
+          <div class="steps">
+            <h3>Define the checks</h3>
+            <p>
+              The coordinator turns the request into acceptance cases, assigns
+              owners and records the starting revision.
+            </p>
+            <h3>Build and verify</h3>
+            <p>
+              Workers own separate changes. Fresh reviewers check the integrated
+              result, including regressions and user journeys.
+            </p>
+            <h3>Grade the evidence</h3>
+            <p>
+              A judge checks the exact revision. Passing takes 90 out of 100 and
+              every required check. A missing result blocks approval.
+            </p>
+            <h3>Review by hand</h3>
+            <p>
+              An offline checklist lets you try each flow and record missed
+              cases for the next run.
+            </p>
+          </div>
+        </div>
+        <div class="wrap split quiz">
+          <div>
+            <h3>Try an agent eval</h3>
+            <p>
+              One of five scenarios checks whether an agent can identify the
+              work that delays completion.
+            </p>
+          </div>
+          <div>
+            <p>
+              A 12-second build and an 8-second search start together. Both must
+              finish before the next step. How much time would skipping the
+              search save?
+            </p>
+            <div role="group" aria-label="Seconds saved">
+              <button>0 seconds</button><button>4 seconds</button
+              ><button>8 seconds</button>
+            </div>
+            <p role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section id="setup">
+        <div class="wrap split">
+          <div>
+            <h2>Integration</h2>
+            <p>
+              One portable plugin, personal-engineering, supplies the skills and
+              roles. Each client has its own way to load them.
+            </p>
+          </div>
+          <div>
+            <label
+              >Choose a client
+              <select id="client">
+                <option>Codex CLI</option>
+                <option>Claude Code</option>
+                <option>Cursor Editor</option>
+                <option>Generic LLM</option>
+              </select></label
+            >
+            <p id="route"></p>
+            <h3>Try a handoff</h3>
+            <p>
+              With the playbook installed, save a checkpoint before a break.
+              Open a fresh chat in the same worktree and resume.
+            </p>
+            <pre id="example"></pre>
+          </div>
+        </div>
+      </section>
+      <footer id="sources">
+        <div class="wrap">
+          <h2>Sources</h2>
+          <p>The playbook adapts ideas from these projects.</p>
+          <div class="links">
+            <a href="https://github.com/multica-ai/andrej-karpathy-skills"
+              >Karpathy guidelines</a
+            >
+            <a href="https://github.com/cursor/plugins/tree/main/pstack"
+              >Cursor pstack</a
+            >
+            <a href="https://github.com/garrytan/gstack">gstack</a>
+            <a href="https://github.com/mattpocock/skills"
+              >Matt Pocock skills</a
+            >
+            <a href="https://github.com/pbakaus/impeccable">Impeccable</a>
+            <a
+              href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+              >LLM Wiki</a
+            >
+          </div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

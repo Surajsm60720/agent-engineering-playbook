@@ -13,3 +13,5 @@ description: Review changed code for correctness, downstream breakage, hidden co
 For changes to permissions, sensitive data, or account boundaries, trace the enforcement point and add focused positive and negative checks for the affected contract. Consult the project’s defensive review procedure when it exists.
 
 Check that routines, branches and abstractions each express a required behavior or invariant. Assess large files by ownership, change coupling and traceability. Split where doing so clarifies a boundary or its verification.
+
+For proposed removals, challenge the claim that code is unused. Trace dynamic registrations, configuration, build scripts, public exports and downstream contracts. Identify the behavior that could regress and a check that would catch it. Keep uncertain deletions in the report for review.
