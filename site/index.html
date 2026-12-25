@@ -15,6 +15,18 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      try {
+        const theme = localStorage.getItem("playbook-theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+      if (
+        !document.documentElement.dataset.theme &&
+        matchMedia("(prefers-color-scheme: dark)").matches
+      )
+        document.documentElement.dataset.theme = "dark";
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script defer src="catalog.js"></script>
     <script defer src="site.js"></script>
@@ -25,9 +37,13 @@
         <a class="brand" href="#top"><i aria-hidden="true"></i>Playbook</a>
         <nav aria-label="Main">
           <a href="#library">Library</a><a href="#workhorse">Workhorse</a
-          ><a href="#setup">Integration</a>
+          ><a href="#setup">Integration</a><a href="#sources">Sources</a>
         </nav>
-        <a class="sources" href="#sources">Sources <span>↘</span></a>
+        <select id="theme" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
       </div>
     </header>
     <main>
@@ -43,14 +59,23 @@
             ><a href="#workhorse">How it works <span>↘</span></a>
           </div>
         </div>
-        <button class="stack" aria-label="Collapse the illustrated stack">
-          <canvas width="1300" height="1200" aria-hidden="true"></canvas>
-        </button>
+        <div class="explorer">
+          <div class="stack" role="group" aria-label="Open a library section">
+            <canvas width="1300" height="1200" aria-hidden="true"></canvas>
+          </div>
+          <div class="deck">
+            <span id="hint">Pick a layer to explore</span
+            ><button id="fold">Collapse</button>
+          </div>
+        </div>
       </div>
       <section id="library">
         <div class="wrap">
           <div class="sectionHead">
-            <h2>Library</h2>
+            <div class="library-title">
+              <h2>Library</h2>
+              <button id="random">Shuffle skills</button>
+            </div>
             <label class="search"
               ><input
                 aria-label="Search library"
@@ -83,6 +108,7 @@
             </p>
           </div>
           <div class="steps">
+            <h3>Walk through an offline draft</h3>
             <h3>Define the checks</h3>
             <p>
               The coordinator turns the request into acceptance cases, assigns
@@ -124,6 +150,21 @@
               ><button>8 seconds</button>
             </div>
             <p role="status"></p>
+            <div class="timeline" hidden>
+              <label
+                >Build <output id="duration">12s</output
+                ><input
+                  type="range"
+                  min="2"
+                  max="16"
+                  value="12"
+                  aria-label="Build duration in seconds"
+              /></label>
+              <div class="track"><i></i></div>
+              Search · 8s
+              <div class="track"><i></i></div>
+              <p aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </section>

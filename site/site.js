@@ -1,4 +1,25 @@
 const $ = (selector) => document.querySelector(selector);
+const theme = $("#theme");
+const preference = matchMedia("(prefers-color-scheme: dark)");
+try {
+  theme.value = localStorage.getItem("playbook-theme") || "system";
+} catch {}
+function applyTheme() {
+  document.documentElement.dataset.theme =
+    theme.value === "system"
+      ? preference.matches
+        ? "dark"
+        : "light"
+      : theme.value;
+}
+preference.addEventListener("change", applyTheme);
+applyTheme();
+theme.onchange = () => {
+  applyTheme();
+  try {
+    localStorage.setItem("playbook-theme", theme.value);
+  } catch {}
+};
 const skills = Object.entries(catalog.packs).flatMap(([pack, entries]) =>
   entries.map(([name, description, guide]) => [name, description, pack, guide]),
 );
@@ -122,6 +143,7 @@ function skillPanel(panel, name, pack, [workflow, example]) {
 function render() {
   const isSkill = category === "Skills";
   filter.hidden = !isSkill;
+  $("#random").hidden = !isSkill;
   $(".host").hidden = !isSkill;
   const query = search.value.trim().toLowerCase();
   const entries = library[category].filter(
@@ -194,6 +216,27 @@ for (const key in library) {
   };
   $(".tabs").append(button);
 }
+function revealItem(index) {
+  const item = document.querySelectorAll("#results details")[index];
+  item.open = true;
+  item.querySelector("summary").focus({ preventScroll: true });
+  item.scrollIntoView({ block: "start" });
+}
+
+$("#random").onclick = () => {
+  const previous = $("details[open] strong")?.textContent;
+  const choices = skills.filter(([name]) => name !== previous);
+  const [name] = choices[Math.floor(Math.random() * choices.length)];
+  filter.value = "";
+  search.value = name;
+  render();
+  revealItem(
+    Array.from(document.querySelectorAll("summary strong")).findIndex(
+      (title) => title.textContent === name,
+    ),
+  );
+};
+
 filter.onchange = search.oninput = render;
 render();
 
@@ -269,11 +312,37 @@ for (const [x, y] of [
   line([point(x, y, 132), point(x, y, 450)], null, "#74766e");
   ctx.setLineDash([]);
 }
-function sheet(z, face, side, thickness) {
+function sheet(z, face, side, thickness, category) {
   // Each plate is painted once. Only the composited layers move.
-  const layer = $("canvas").cloneNode();
-  stack.append(layer);
-  layer.style.setProperty("--offset", ((428 - z) / 90) * 12 + "%");
+  const layer = stack.lastElementChild.cloneNode();
+  const plate = element("button", "");
+  plate.className = "plate";
+  plate.setAttribute("aria-label", "Explore " + category);
+  plate.append(layer);
+  stack.prepend(plate);
+  const label = () => ($("#hint").textContent = category + " ↘");
+  const reset = () =>
+    ($("#hint").textContent = stack.classList.contains("closed")
+      ? "One portable plugin"
+      : "Pick a layer to explore");
+  plate.onpointerenter = plate.onfocus = label;
+  plate.onpointerleave = plate.onblur = reset;
+  plate.onclick = () => {
+    const tab = Array.from($(".tabs").children).find(
+      (button) => button.textContent === category,
+    );
+    tab.click();
+    $("#results details").open = true;
+    tab.focus({ preventScroll: true });
+    $("#library").scrollIntoView();
+  };
+  const top = (z - 120) / 6;
+  const mid = z / 6;
+  const edge = (z + thickness) / 6;
+  plate.style.clipPath = `polygon(50% ${top}%,86.31% ${mid}%,86.31% ${edge}%,50% ${edge + 20}%,13.69% ${edge}%,13.69% ${mid}%)`;
+  plate.style.setProperty("--depth", (428 - z) / 90);
+  plate.style.setProperty("--offset", ((428 - z) / 90) * 12 + "%");
+
   ctx = layer.getContext("2d");
   ctx.scale(2, 2);
   const p = (x, y, h = 0) => point(x, y, z + h);
@@ -347,26 +416,64 @@ function sheet(z, face, side, thickness) {
     }
   ctx.restore();
 }
-sheet(428, "#e8e9e1", "#f6f6ee", 15);
-sheet(338, "#faf9f5", "#faf9f5", 9);
-sheet(248, "#faf9f5", "#faf9f5", 9);
-sheet(158, "#ff602b", "#ff602b", 15);
+sheet(428, "#e8e9e1", "#f6f6ee", 15, "Plugin");
+sheet(338, "#faf9f5", "#faf9f5", 9, "Instructions");
+sheet(248, "#faf9f5", "#faf9f5", 9, "Agents");
+sheet(158, "#ff602b", "#ff602b", 15, "Skills");
 
-stack.onclick = () => {
+const fold = $("#fold");
+fold.onclick = () => {
   const closed = stack.classList.toggle("closed");
-  stack.setAttribute(
-    "aria-label",
-    (closed ? "Expand" : "Collapse") + " the illustrated stack",
-  );
+  fold.textContent = closed ? "Expand" : "Collapse";
+  $("#hint").textContent = closed
+    ? "One portable plugin"
+    : "Pick a layer to explore";
+  for (const plate of stack.querySelectorAll("button")) plate.disabled = closed;
 };
+
+const timeline = $(".timeline");
+const slider = timeline.querySelector("input");
+slider.oninput = () => {
+  const build = slider.valueAsNumber;
+  $("#duration").textContent = build + "s";
+  $(".track i").style.width = (build / 16) * 100 + "%";
+  $(".timeline p").textContent =
+    "Together they take " +
+    Math.max(build, 8) +
+    "s. Skipping search saves " +
+    Math.max(0, 8 - build) +
+    "s.";
+};
+slider.oninput();
 
 for (const answer of document.querySelectorAll(".quiz button")) {
   answer.onclick = () => {
     for (const option of document.querySelectorAll(".quiz button"))
       option.setAttribute("aria-pressed", option === answer);
+    timeline.hidden = false;
     const correct = answer === $(".quiz button");
     $(".quiz [role=status]").textContent =
       (correct ? "Correct. " : "The answer is zero. ") +
       "The build takes 12 seconds either way. The search finishes while the build is still running.";
   };
 }
+
+// A worked example for each stage of the review.
+const stages = [
+  "Save a draft offline, restart the app and reopen it. The title and body must match exactly.",
+  "One worker handles storage, another handles the editor. A tester restarts the integrated app with the network disabled.",
+  "The screenshot shows the draft before restart. The judge blocks approval until the tester verifies the reopened text.",
+  "Repeat on a phone in airplane mode. If the body disappears, record the device and steps for the next regression check.",
+];
+document
+  .querySelectorAll(".steps h3:not(:first-child)")
+  .forEach((heading, index) => {
+    const text = heading.nextElementSibling;
+    const step = document.createElement("details");
+    const summary = element("summary", heading.textContent);
+    const example = element("p", stages[index]);
+    example.className = "scenario";
+    heading.replaceWith(step);
+    step.append(summary, text, example);
+    step.open = index === 0;
+  });
