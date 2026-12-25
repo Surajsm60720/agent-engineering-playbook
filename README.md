@@ -68,4 +68,4 @@ Run `python3 plugins/personal-engineering/skills/harden-agent-workflow/evals.py`
 
 ## Preview or deploy the showcase
 
-Run `python3 tools/build_catalog.py` after changing packs, skill descriptions, roles or the examples in `tools/skill_examples.json`. Preview with `python3 -m http.server 8479 --bind 127.0.0.1 --directory site`. Publish the contents of `site/` as static files. The catalog contains public summaries and the font license travels with the site.
+Keep publication-ready descriptions, examples and role summaries in `tools/public_catalog.json`. After a catalog change, run `python3 tools/build_catalog.py` and review the generated diff. New names require a public entry. Preview with `python3 -m http.server 8479 --bind 127.0.0.1 --directory site`. Publish the contents of `site/` as static files. The catalog contains public summaries and the font license travels with the site.

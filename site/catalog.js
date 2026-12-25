@@ -249,7 +249,7 @@ const catalog = {
     "context": [
       [
         "checkpoint",
-        "Save a short local handoff when pausing substantial work in a personal project.",
+        "Save a short local handoff when pausing substantial work in a project.",
         [
           "Save the current revision, goal, edits, completed checks and next step in the worktree’s Git directory. When local storage is unavailable, use a short handoff in chat.",
           "Save a handoff before I pause, including which tests still need to run."
@@ -257,7 +257,7 @@ const catalog = {
       ],
       [
         "resume-work",
-        "Pick up personal project work in a fresh conversation from the local checkpoint or a pasted handoff.",
+        "Pick up project work in a fresh conversation from the local checkpoint or a pasted handoff.",
         [
           "Read the saved handoff or a pasted summary. Compare the branch, revision and local changes with the recorded state, then verify anything that may have gone stale.",
           "Resume the draft feature and flag any changes since the checkpoint."
@@ -265,7 +265,7 @@ const catalog = {
       ],
       [
         "context-audit",
-        "Diagnose slow tool calls, context growth or a usage spike in a personal coding session using available measurements.",
+        "Diagnose slow tool calls, context growth or a usage spike in a coding session using available measurements.",
         [
           "Compare available usage figures across requests and separate cache reuse from new input. For slow tools, trace dependencies and count only the delay that affects completion.",
           "Explain the wait in this build trace and estimate what parallelizing the calls would save."
@@ -287,32 +287,32 @@ const catalog = {
     [
       "app-qa-tester",
       "Drive real user journeys in a browser, simulator, device, or CLI.",
-      "Use verify-app-workflows. Run assigned journeys against the declared build with isolated fixtures. Capture actions, expected and observed outcomes and artifacts. Repeat intermittent cases. Clean up only state you created. Keep application code unchanged. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Exercises a complete user journey against a specific build. Documents the steps, expected behavior and observed results so another person can reproduce a failure."
     ],
     [
       "code-reviewer",
       "Review a diff for correctness, compatibility, readability, and defensive controls.",
-      "Use review-change-impact. Trace changed contracts, consumers, old data and reachable failure paths. Report severity, source location, triggering condition, impact and evidence. Keep application code unchanged. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Traces the effect of a change on callers, existing data and failure paths. Reports each problem with a location, trigger and likely impact."
     ],
     [
       "context-mapper",
       "Map a large repository to current entry points, ownership, and verification commands.",
-      "Use maintain-context-wiki. Read scoped instructions and the relevant topics. Confirm current paths, symbols, contracts and checks. Return a short source-linked map and unknowns. Keep application code unchanged. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Follows project documentation back to current code and identifies the modules and tests relevant to a task. Flags uncertain or outdated references."
     ],
     [
       "regression-tester",
       "Run required suites and focused behavioral checks for a candidate revision.",
-      "Use run-regression-review. Own the full-suite run. Verify revision, fixtures and commands. Compare suspicious failures against base as feasible. Return test case totals, evidence and blocked checks. Keep application code unchanged. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Runs the required suite and targeted checks on the proposed revision. Compares unexpected results with the baseline and reports failures and gaps in coverage."
     ],
     [
       "ui-ux-reviewer",
       "Review rendered interfaces for visual craft, task clarity, accessibility and platform fit.",
-      "Use review-ui-ux. Inspect rendered screens and interactions. Check hierarchy, typography, focus, touch, motion, responsive or native behavior. Tie findings to a real user consequence. State when the review is static. Keep application code unchanged. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Examines the interface on representative screens, including keyboard focus, touch targets and motion. Prioritizes findings by how they affect the user’s task."
     ],
     [
       "workhorse-judge",
       "Independently grade the exact candidate against the Workhorse acceptance suite and observed verification evidence.",
-      "Judge the implementation as an independent, read-only reviewer. Compare the user request, original evaluation suite, exact candidate, and actual check evidence. Inspect material claims against code, recorded commands, or artifacts. A newer candidate requires affected checks to be repeated.\n\nScore correctness and instruction coverage out of 40, edge cases and regression sensitivity out of 25, end-to-end evidence out of 25, and code quality and reviewability out of 10. Return points, rationale, cited evidence, and unresolved acceptance IDs. The default passing threshold is 90 out of 100. A failed required check, material unresolved defect, unsupported claim, stale evidence, or missing required coverage prevents a pass regardless of score. Return pass, changes-required, or blocked. Record human review separately. Keep application code unchanged and leave commit, push, and release decisions to the orchestrator and user. Follow the assigned scope and inherited permissions. Report blocked work separately."
+      "Compares the requested behavior with evidence from the exact revision under review. Reports a score, unmet requirements and a verdict. Missing evidence for a required check blocks approval."
     ]
   ]
 };

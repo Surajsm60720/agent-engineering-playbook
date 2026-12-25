@@ -64,7 +64,7 @@ const library = {
 const adapters = [
   [
     "Codex",
-    "The plugin exposes skills from the skills directory. The personal launcher also links the reviewer definitions into the isolated Codex profile. In the CLI, type $ to choose a skill.",
+    "The plugin exposes skills from the skills directory. The Codex profile can also load standalone reviewer definitions. In the CLI, type $ to choose a skill.",
   ],
   [
     "Claude Code",
@@ -72,7 +72,7 @@ const adapters = [
   ],
   [
     "Cursor",
-    "The manifest points to both skills and agents. The personal editor profile links them into the user catalog. Select a skill in the slash menu or reference its SKILL.md directly.",
+    "The manifest points to both skills and agents. The editor profile links them into the skill catalog. Select a skill in the slash menu or reference its SKILL.md directly.",
   ],
   [
     "Generic LLM",
