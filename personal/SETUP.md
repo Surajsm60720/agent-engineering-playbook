@@ -30,3 +30,9 @@ Open the project through the personal launcher and use the matching skill name f
 In Codex desktop, choose the skill from the composer when the personal profile is available there. If a client doesn't show the skill in its menu, ask it to read the named `SKILL.md` under `~/codes/agent-engineering-playbook/plugins/personal-engineering/skills/` and follow it in the current personal project. Use the full path when a launcher gives the client a different home directory.
 
 See the [context and usage standard](CONTEXT.md) for when to use each workflow.
+
+## Direct response
+
+The personal guide requests direct-response by default. Open a fresh session to pick up changes. Cursor Editor gets an always-applied rule in the selected top-level personal workspace on launch. The launcher adds its path to the local Git exclude file for standard repositories. For a new folder, launch again after Git initialization to apply the exclusion. Existing custom rules are preserved.
+
+On this Mac, regular Codex sessions also use a directory-scoped instruction in the user override. Claude Code reads a parent instruction in the personal projects directory. These local settings only select the response style. Use the launcher for the isolated skill catalog.

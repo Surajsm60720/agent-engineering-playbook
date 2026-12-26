@@ -66,3 +66,17 @@ class PersonalSetupTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 SETUP.prepare(state)
             self.assertEqual(notes.read_text(), "existing settings")
+
+    def test_cursor_default_is_local_repeatable_and_respects_existing_rules(self):
+        with TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            (project / ".git").mkdir()
+            SETUP.cursor_rule(project)
+            SETUP.cursor_rule(project)
+            rule = project / ".cursor/rules/personal-direct-response.mdc"
+            self.assertIn("alwaysApply: true", rule.read_text())
+            self.assertEqual((project / ".git/info/exclude").read_text().count(rule.name), 1)
+            rule.write_text("custom")
+            with self.assertRaises(ValueError):
+                SETUP.cursor_rule(project)
+            self.assertEqual(rule.read_text(), "custom")

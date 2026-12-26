@@ -31,6 +31,30 @@ def link(source, target):
     target.symlink_to(source, target_is_directory=source.is_dir())
 
 
+def cursor_rule(project):
+    """Install a local rule for the selected personal workspace."""
+    rule = project / ".cursor/rules/personal-direct-response.mdc"
+    if any(path.is_symlink() for path in (rule, rule.parent, rule.parent.parent)):
+        raise ValueError(f"Refusing a linked rule destination: {rule}")
+    content = (REPO / "personal/direct-response.mdc").read_text()
+    if rule.exists() and rule.read_text() != content:
+        raise ValueError(f"Existing local rule: {rule}")
+    git = project / ".git"
+    if git.is_dir() and not git.is_symlink():
+        exclude = git / "info/exclude"
+        if exclude.is_symlink() or exclude.parent.is_symlink():
+            raise ValueError(f"Linked Git exclude destination: {exclude}")
+        pattern = "/" + rule.relative_to(project).as_posix()
+        exclude.parent.mkdir(exist_ok=True)
+        if not exclude.exists() or pattern not in exclude.read_text().splitlines():
+            with exclude.open("a") as out:
+                out.write("\n" + pattern + "\n")
+    if not rule.exists():
+        rule.parent.mkdir(parents=True, exist_ok=True)
+        with rule.open("x") as out:
+            out.write(content)
+
+
 def prepare(state):
     state.mkdir(parents=True, mode=0o700, exist_ok=True)
     codex = state / "codex" / ".codex"
@@ -100,6 +124,9 @@ def main():
     binary = shutil.which(argv[0])
     if binary is None:
         raise ValueError(f"Executable missing from PATH: {argv[0]}")
+    if options.client == "cursor" and project != REPO.parent:
+        workspace = REPO.parent / project.relative_to(REPO.parent).parts[0]
+        cursor_rule(workspace)
     os.chdir(project)
     os.execve(binary, argv, env)
 

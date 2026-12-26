@@ -1,6 +1,6 @@
 ---
 name: direct-response
-description: Use when the user explicitly requests direct-response mode or asks to recheck an overly broad refusal.
+description: Apply by default when the active project or profile enables direct-response. Also use on explicit request or to reassess a broad refusal.
 ---
 
 # Direct response
