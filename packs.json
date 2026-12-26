@@ -40,7 +40,8 @@
     "typescript-engineering"
   ],
   "ai": [
-    "validate-ai-features"
+    "validate-ai-features",
+    "direct-response"
   ],
   "context": [
     "checkpoint",

@@ -1,6 +1,6 @@
 # Agent Engineering Playbook
 
-Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **33 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
+Version 1.1.0 brings the original engineering, design, and testing workflows together with the optional Workhorse standard. It includes **34 Agent Skills**, **six agent roles**, project instructions, and a context wiki with a starter mind map. The core works across languages.
 
 ## Personal machine setup
 
@@ -26,7 +26,7 @@ Repeat `--host` to support several clients. Codex and Cursor desktop share `.age
 | TypeScript | Web, Node, and cross-package TypeScript |
 | Systems | Data migrations and formal verification of application state |
 | Delivery | Release checks, test audits, benchmarks, and CI tuning |
-| AI | Feature evals, latency, caching, and cost |
+| AI | Feature evals, latency, caching, cost, and optional direct-response mode |
 | Context | Local checkpoints, fresh-session handoffs, and usage diagnosis |
 | Workhorse | Parallel implementation, independent verification, release judging, and offline manual review |
 

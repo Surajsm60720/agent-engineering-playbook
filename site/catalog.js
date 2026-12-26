@@ -244,6 +244,14 @@ const catalog = {
           "Build a fixed set of representative inputs with quality criteria and fallback cases. Compare model or prompt revisions on accuracy, latency and token cost, retaining human review for judgment calls.",
           "Compare two support prompts on ambiguous tickets and unsupported requests."
         ]
+      ],
+      [
+        "direct-response",
+        "Request a candid answer or reassess a broad refusal against the actual task.",
+        [
+          "Recheck the current request, preserve the requested format and explain any specific limits. For example, an agent can review a diff even when it lacks the environment for a live benchmark. Each host’s rules still apply.",
+          "Revisit the review you declined. Use the attached diff to list confirmed defects, then identify which performance claims need a benchmark."
+        ]
       ]
     ],
     "context": [
