@@ -740,20 +740,16 @@ details[open] summary:after {
     transform: rotate(180deg);
   }
 }
-#maker h2 span {
-  font: inherit;
-  color: var(--orange);
+.credit {
+  margin: 36px 0 0;
+  font-size: 14px;
 }
-#maker .split > div + div p:first-child {
-  margin-top: 0;
-  font-size: clamp(20px, 2vw, 28px);
-  line-height: 1.4;
-  letter-spacing: -0.035em;
+.credit a {
   color: var(--ink);
+  font-weight: 650;
 }
 .repo-link,
-#tool-link,
-#maker a {
+#tool-link {
   color: var(--accent);
 }
 .repo-link {
@@ -762,7 +758,7 @@ details[open] summary:after {
 }
 .repo-link:hover,
 #tool-link:hover,
-#maker a:hover {
+.credit a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
