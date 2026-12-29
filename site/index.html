@@ -38,7 +38,7 @@
         <a class="brand" href="#top"><i aria-hidden="true"></i>Playbook</a>
         <nav aria-label="Main">
           <a href="#library">Library</a><a href="#workhorse">Workhorse</a
-          ><a href="#setup">Integration</a><a href="#sources">Sources</a>
+          ><a href="#setup">Install</a><a href="#maker">Maker</a>
         </nav>
         <select id="theme" aria-label="Color theme">
           <option value="system">System</option>
@@ -57,7 +57,7 @@
           </p>
           <div class="actions">
             <a class="primary" href="#library">Explore library <span>↓</span></a
-            ><a href="#workhorse">How it works <span>↘</span></a>
+            ><a href="#setup">Install playbook <span>↘</span></a>
           </div>
         </div>
         <div class="explorer">
@@ -172,29 +172,71 @@
       <section id="setup">
         <div class="wrap split">
           <div>
-            <h2>Integration</h2>
+            <h2>Install the playbook</h2>
             <p>
-              One portable plugin, personal-engineering, supplies the skills and
-              roles. Each client has its own way to load them.
+              Choose your tool to see its setup commands. The playbook lives in
+              a private GitHub repository. Sign in with an account that has
+              access before cloning it.
             </p>
+            <a
+              class="repo-link"
+              href="https://github.com/Surajsm60720/agent-engineering-playbook"
+              >View private repo on GitHub ↗</a
+            >
           </div>
           <div>
-            <label
-              >Choose a client
-              <select id="client">
-                <option>Codex CLI</option>
-                <option>Claude Code</option>
-                <option>Cursor Editor</option>
-                <option>Generic LLM</option>
-              </select></label
-            >
+            <div class="client-row">
+              <label
+                >Tool
+                <select id="client">
+                  <option>Codex CLI</option>
+                  <option>Claude Code</option>
+                  <option>Cursor Editor</option>
+                  <option>Generic LLM</option>
+                  <option>Grok Build CLI</option>
+                </select></label
+              >
+              <a id="tool-link"></a>
+            </div>
+            <h3>Get the files</h3>
+            <p>
+              Run this once in a terminal. Already have a clone? Open its root
+              directory and skip this step.
+            </p>
+            <div id="clone"></div>
+            <h3 id="install-title">Add the plugin</h3>
             <p id="route"></p>
+            <div id="install"></div>
             <h3>Try a handoff</h3>
             <p>
               With the playbook installed, save a checkpoint before a break.
               Open a fresh chat in the same worktree and resume.
             </p>
             <pre id="example"></pre>
+          </div>
+        </div>
+      </section>
+      <section id="maker">
+        <div class="wrap split">
+          <div>
+            <h2>Suraj Menon<span>.</span></h2>
+            <p>Creator of Agent Engineering Playbook</p>
+          </div>
+          <div>
+            <p>
+              Suraj builds web apps with React, Next.js and Python, and native
+              iOS apps with Swift and SwiftUI.
+            </p>
+            <p>
+              He built this playbook to carry the same engineering habits
+              between projects and coding tools. A checkpoint lets him pick up a
+              task in another client. A review checklist gives him a way to test
+              the result himself.
+            </p>
+            <div class="links">
+              <a href="https://surajmenon.vercel.app">Portfolio ↗</a>
+              <a href="https://github.com/Surajsm60720">GitHub profile ↗</a>
+            </div>
           </div>
         </div>
       </section>

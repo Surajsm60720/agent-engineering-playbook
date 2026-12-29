@@ -740,3 +740,55 @@ details[open] summary:after {
     transform: rotate(180deg);
   }
 }
+#maker h2 span {
+  font: inherit;
+  color: var(--orange);
+}
+#maker .split > div + div p:first-child {
+  margin-top: 0;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.repo-link,
+#tool-link,
+#maker a {
+  color: var(--accent);
+}
+.repo-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+.repo-link:hover,
+#tool-link:hover,
+#maker a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.client-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#setup .prompt {
+  margin-top: 16px;
+}
+#setup .prompt[hidden] {
+  display: none;
+}
+#setup code {
+  white-space: pre-wrap;
+  min-width: 0;
+}
+#setup .prompt button {
+  flex-shrink: 0;
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  #setup .prompt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

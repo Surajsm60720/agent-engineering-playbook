@@ -81,7 +81,8 @@ const adapters = [
 ];
 const client = $("#client");
 const host = $("#prompt-host");
-for (const option of client.options) host.add(option.cloneNode(true));
+for (const option of Array.from(client.options).slice(0, adapters.length))
+  host.add(option.cloneNode(true));
 const filter = $(".filters select");
 filter.add(new Option("All packs", ""));
 for (const pack in catalog.packs)
@@ -122,8 +123,15 @@ function skillPanel(panel, name, pack, [workflow, example]) {
   block.className = "prompt";
   block.dataset.skill = name;
   block.dataset.example = example;
-  const copy = element("button", "Copy prompt");
+  block.append(...copyControls("Copy prompt"));
+  updatePrompt(block);
+  panel.append(block);
+}
+
+function copyControls(label, text = "") {
+  const copy = element("button", label);
   const code = document.createElement("code");
+  code.textContent = text;
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
@@ -135,9 +143,7 @@ function skillPanel(panel, name, pack, [workflow, example]) {
     }
   };
   copy.setAttribute("aria-live", "polite");
-  block.append(code, copy);
-  updatePrompt(block);
-  panel.append(block);
+  return [code, copy];
 }
 
 function render() {
@@ -240,13 +246,65 @@ $("#random").onclick = () => {
 filter.onchange = search.oninput = render;
 render();
 
+const setup = [
+  {
+    url: "https://developers.openai.com/codex/cli/",
+    note: "Register the local marketplace and install the plugin. Reopen Codex in your project to select a skill.",
+    commands:
+      'codex plugin marketplace add "$PWD" &&\ncodex plugin add personal-engineering@personal-workflows',
+  },
+  {
+    url: "https://code.claude.com/docs/en/setup",
+    note: "Register the local marketplace and install the plugin. Start a fresh Claude Code session to see its commands.",
+    commands:
+      'claude plugin marketplace add "$PWD" &&\nclaude plugin install personal-engineering@personal-workflows',
+  },
+  {
+    url: "https://cursor.com/download",
+    title: "Add skills to a project",
+    note: "Replace the path with your project folder. Python 3.9 or later previews the files first. Repeat with --apply to write them, then reopen the project.",
+    commands:
+      'python3 tools/setup_project.py "/path/to/project" --host cursor --pack all --instructions',
+  },
+  {
+    title: "Load the instructions",
+    note: "Give your assistant templates/AGENTS.md and the SKILL.md files you need from plugins/personal-engineering/skills. Include a reviewer brief from the agents folder for a second pass.",
+  },
+  {
+    url: "https://docs.grok.com/build/overview",
+    note: "Install the local plugin with Grok Build, then open a session in your project and ask for a skill by name.",
+    commands: 'grok plugin install "$PWD/plugins/personal-engineering"',
+  },
+];
+function commandBlock(target, commands) {
+  const block = $(target);
+  block.hidden = !commands;
+  block.className = "prompt";
+  block.replaceChildren(...(commands ? copyControls("Copy", commands) : []));
+}
+commandBlock(
+  "#clone",
+  "git clone https://github.com/Surajsm60720/agent-engineering-playbook.git &&\ncd agent-engineering-playbook",
+);
 client.onchange = host.onchange = (event) => {
   const index = event?.target.selectedIndex ?? 0;
-  client.selectedIndex = host.selectedIndex = index;
-  document.querySelectorAll(".prompt").forEach(updatePrompt);
-  $("#route").textContent = adapters[index][1];
+  const tool = setup[index];
+  client.selectedIndex = index;
+  host.selectedIndex = index === 4 ? 3 : index;
+  document.querySelectorAll(".prompt[data-skill]").forEach(updatePrompt);
+  const link = $("#tool-link");
+  link.hidden = !tool.url;
+  if (tool.url) {
+    link.href = tool.url;
+    link.textContent = "Get " + client.options[index].text + " ↗";
+  } else link.removeAttribute("href");
+  $("#install-title").textContent = tool.title || "Add the plugin";
+  $("#route").textContent = tool.note;
+  commandBlock("#install", tool.commands);
   $("#example").textContent =
-    command("checkpoint", index) + "\n" + command("resume-work", index);
+    command("checkpoint", host.selectedIndex) +
+    "\n" +
+    command("resume-work", host.selectedIndex);
 };
 client.onchange();
 
