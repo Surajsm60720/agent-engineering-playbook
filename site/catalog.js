@@ -119,7 +119,7 @@ const catalog = {
         "design-public-sites",
         "Design or redesign a marketing site, portfolio, landing page, or editorial public web presence with a clear narrative and distinctive visual identity.",
         [
-          "Choose a visual direction for the audience, lead with the product in use and make the next action clear. Check responsive crops, navigation, claims and metadata.",
+          "Show the product in use and give the first screen one primary action. Align the layout, simplify the type scale and reserve one accent for emphasis. For 3D scenes, provide a static alternative and test on a phone.",
           "Build a public page that shows how a developer can inspect a trace before signing up."
         ]
       ],
@@ -127,7 +127,7 @@ const catalog = {
         "design-motion",
         "Design or review purposeful product motion, transitions, microinteractions, scroll sequences, or native interaction feedback.",
         [
-          "Specify how an interaction starts, changes and settles, including interruptions. Check rapid input, touch and keyboard behavior, then provide equivalent feedback with reduced motion.",
+          "Keep headings readable during reveals. Test scroll effects in both directions and respect theme choices. Show feedback for button presses, pending requests, success and failure. Check keyboard, touch and reduced motion.",
           "Animate the sidebar so it can reverse mid-transition without losing focus."
         ]
       ],
