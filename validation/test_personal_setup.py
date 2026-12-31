@@ -57,6 +57,38 @@ class PersonalSetupTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             SETUP.launch_spec("cursor-cli", state, project, ["--cwd=/code/org"], inherited)
 
+    def test_local_routes_resolve_paths_and_keep_settings_separate(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workspace = root / "workspace"
+            workspace.mkdir()
+            (workspace / "link").symlink_to(root)
+            route = {"roots": [str(workspace)], "unset": ["PROFILE"]}
+            self.assertEqual(SETUP.route_project(workspace, route), workspace.resolve())
+            with self.assertRaises(ValueError):
+                SETUP.route_project(workspace / "link", route)
+            inherited = {"HOME": str(root), "PROFILE": "shared"}
+            args, env = SETUP.launch_spec("tool", root, workspace, [], inherited, route)
+            self.assertEqual(args, ["tool"])
+            self.assertEqual(env, {"HOME": str(root)})
+            self.assertEqual(inherited["PROFILE"], "shared")
+            with self.assertRaises(ValueError):
+                SETUP.launch_spec("tool", root, workspace, ["--add-dir", str(root)], inherited, route)
+
+    def test_copy_sync_preserves_local_edits(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "project/.agents/playbook"
+            target.mkdir(parents=True)
+            (target / ".playbook-sync.json").write_text("{}")
+            SETUP.sync_copies(root)
+            skill = target / "checkpoint/SKILL.md"
+            self.assertEqual(skill.read_bytes(), (SETUP.PLUGIN / "skills/checkpoint/SKILL.md").read_bytes())
+            skill.write_text("local edit")
+            with self.assertRaises(ValueError):
+                SETUP.sync_copies(root)
+            self.assertEqual(skill.read_text(), "local edit")
+
     def test_never_overwrites_existing_profile_file(self):
         with TemporaryDirectory() as tmp:
             state = Path(tmp)

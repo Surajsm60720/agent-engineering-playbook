@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Launch an isolated personal client from a project in the personal tree."""
+"""Launch a client with workspace-scoped settings."""
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -55,7 +57,65 @@ def cursor_rule(project):
             out.write(content)
 
 
-def prepare(state):
+def sync_copies(root):
+    """Refresh managed copies and preserve local edits."""
+    source = PLUGIN / "skills"
+    files = {path.relative_to(source): path.read_bytes() for path in source.rglob("*")
+             if path.is_file() and not path.is_symlink()}
+    hashes = {str(path): hashlib.sha256(data).hexdigest() for path, data in files.items()}
+    for project in root.resolve().iterdir():
+        destination = project / ".agents/playbook"
+        marker = destination / ".playbook-sync.json"
+        if project.is_symlink() or not marker.is_file():
+            continue
+        if any(path.is_symlink() for path in (destination.parent, destination, marker)):
+            raise ValueError(f"Linked workspace destination: {destination}")
+        previous = json.loads(marker.read_text())
+        for path, data in files.items():
+            target = destination / path
+            if target.resolve() != target:
+                raise ValueError(f"Linked workspace file: {target}")
+            if target.exists():
+                current = hashlib.sha256(target.read_bytes()).hexdigest()
+                if current == hashes[str(path)]:
+                    continue
+                if current != previous.get(str(path)):
+                    raise ValueError(f"Local changes in {target}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        marker.write_text(json.dumps(hashes, indent=2) + "\n")
+
+
+def local_routes(state):
+    path = state / "routes.json"
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def route_project(project, route):
+    roots = route.get("roots", [REPO.parent])
+    project = project.resolve(strict=True)
+    if project.is_dir() and any(project.is_relative_to(Path(root).resolve(strict=True))
+                                for root in roots):
+        return project
+    raise ValueError("Select a project inside an allowed workspace")
+
+
+def prepare_route(state, client, route):
+    if "profile" not in route:
+        return
+    if Path(client).name != client or client in {"", ".", ".."}:
+        raise ValueError("Invalid client name")
+    directory = state / client / route["profile"]
+    guide = directory / route.get("guide", "AGENTS.md")
+    if (not directory.resolve().is_relative_to((state / client).resolve())
+            or not (state / client).resolve().is_relative_to(state.resolve())
+            or guide.parent != directory):
+        raise ValueError("Invalid profile directory")
+    link(GUIDE, guide)
+    link(PLUGIN / "skills", directory / "skills")
+
+
+def prepare(state, overrides=()):
     state.mkdir(parents=True, mode=0o700, exist_ok=True)
     codex = state / "codex" / ".codex"
     claude = state / "claude" / ".claude"
@@ -64,7 +124,8 @@ def prepare(state):
 
     for guide in (codex / "AGENTS.override.md", claude / "CLAUDE.md",
                   terminals / "AGENTS.md", editor / "rules" / "personal-engineering.md"):
-        link(GUIDE, guide)
+        if guide.relative_to(state).parts[0] not in overrides:
+            link(GUIDE, guide)
     for source in sorted((PLUGIN / "skills").iterdir()):
         if not (source / "SKILL.md").is_file():
             continue
@@ -77,10 +138,16 @@ def prepare(state):
             link(source, profile / "agents" / source.name)
 
 
-def launch_spec(client, state, project, args, inherited):
+def launch_spec(client, state, project, args, inherited, route=None):
+    project_flags = {"--cwd", "--cd", "-C", "--add-dir", "--project"}
     for arg in args:
-        if arg.split("=", 1)[0] in {"--cwd", "--cd", "-C"} or arg.startswith("-C/"):
+        if arg.split("=", 1)[0] in project_flags or arg.startswith("-C/"):
             raise ValueError("Set the project with --project on the personal launcher")
+    if route is not None and "profile" not in route:
+        env = dict(inherited)
+        for key in route.get("unset", []):
+            env.pop(key, None)
+        return [client, *args], env
     profile = state / ("cursor" if client == "cursor-cli" else client)
     env = dict(inherited)
     for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "GROK_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME",
@@ -89,6 +156,8 @@ def launch_spec(client, state, project, args, inherited):
     env.update(HOME=str(profile), XDG_CONFIG_HOME=str(profile / "config"),
                XDG_DATA_HOME=str(profile / "data"), XDG_STATE_HOME=str(profile / "state"),
                XDG_CACHE_HOME=str(profile / "cache"))
+    if route is not None:
+        return [client, *args], env
     if client == "codex":
         env["CODEX_HOME"] = str(profile / ".codex")
         return ["codex", *args], env
@@ -110,17 +179,26 @@ def main():
         index = cli.index("--")
         cli, passthrough = cli[:index], cli[index + 1:]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("client", choices=[*CLIENTS, "sync"])
+    state = Path.home() / ".local/share/agent-engineering-playbook"
+    routes = local_routes(state)
+    parser.add_argument("client", choices=sorted(set(CLIENTS) | routes.keys() | {"sync"}))
     parser.add_argument("--project", type=Path, default=Path.cwd())
     options = parser.parse_args(cli)
-    home = Path.home()
-    state = home / ".local" / "share" / "agent-engineering-playbook"
-    project = REPO if options.client == "sync" else personal_project(options.project, REPO.parent)
-    prepare(state)
+    route = routes.get(options.client)
     if options.client == "sync":
+        prepare(state, routes)
+        for client, settings in routes.items():
+            prepare_route(state, client, settings)
+        sync_copies(REPO.parent)
         print(f"Profiles linked to {REPO}")
         return
-    argv, env = launch_spec(options.client, state, project, passthrough, os.environ)
+    if route is None:
+        project = personal_project(options.project, REPO.parent)
+        prepare(state, routes)
+    else:
+        project = route_project(options.project, route)
+        prepare_route(state, options.client, route)
+    argv, env = launch_spec(options.client, state, project, passthrough, os.environ, route)
     binary = shutil.which(argv[0])
     if binary is None:
         raise ValueError(f"Executable missing from PATH: {argv[0]}")
