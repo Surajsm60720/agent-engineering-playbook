@@ -286,6 +286,7 @@ commandBlock(
   "#clone",
   "git clone https://github.com/Surajsm60720/agent-engineering-playbook.git &&\ncd agent-engineering-playbook",
 );
+commandBlock("#discovery", "python3 tools/install_discovery.py /path/to/projects");
 client.onchange = host.onchange = (event) => {
   const index = event?.target.selectedIndex ?? 0;
   const tool = setup[index];

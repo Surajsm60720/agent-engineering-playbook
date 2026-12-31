@@ -778,6 +778,7 @@ details[open] summary:after {
 #setup code {
   white-space: pre-wrap;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 #setup .prompt button {
   flex-shrink: 0;

@@ -12,9 +12,17 @@ Run `personal-agent sync` after updating the checkout. It refreshes profile link
 
 ## Automatic skill discovery on macOS
 
-With an optional local login agent configured, create a project directly inside the watched workspace and open it in a compatible client. The agent runs at login, on folder changes and once a minute. If you open a project before the first scan finishes, start a fresh session after the next scan.
+From the playbook checkout, run this command with Python 3.9 or later. Replace the example path with a dedicated directory containing your projects.
 
-This setup requires a separate macOS LaunchAgent. Cloning the repository or running `personal-agent sync` alone does not install it. The local helper uses the playbook checkout as its source and prepares each eligible project as follows.
+```sh
+python3 tools/install_discovery.py /path/to/projects
+```
+
+The installer registers a login agent for your account. It scans existing projects and watches for new ones. Keep the checkout and Python installation in place. To scan once without installing a background service, append `--once`.
+
+Create a project directly inside the watched workspace and open it in a compatible client. The agent runs at login, on folder changes and once a minute. If you open a project before the first scan finishes, start a fresh session after the next scan.
+
+The agent prepares each eligible project using the checkout as its source.
 
 - Link each skill into `.agents/skills/` for clients that follow symbolic links.
 - Copy the skills into `.agents/playbook/` for clients that require files inside the workspace. Point `.agents/skills.json` at that directory and record file hashes in `.playbook-sync.json`.
@@ -23,6 +31,13 @@ This setup requires a separate macOS LaunchAgent. Cloning the repository or runn
 The scan skips hidden folders, symbolic links, the playbook checkout and projects with an unmanaged skill manifest. It also skips linked destinations and Git worktrees with a `.git` file. Client settings still control which skills appear.
 
 After changing a skill, run `personal-agent sync` to refresh managed copies. Linked skills follow the checkout directly.
+
+To stop discovery, unload the agent and remove its definition. Existing project files stay in place.
+
+```sh
+launchctl bootout "gui/$(id -u)/local.playbook.discovery"
+rm ~/Library/LaunchAgents/local.playbook.discovery.plist
+```
 
 ## Checkpoint, resume, and audit
 
