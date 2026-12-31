@@ -286,7 +286,19 @@ commandBlock(
   "#clone",
   "git clone https://github.com/Surajsm60720/agent-engineering-playbook.git &&\ncd agent-engineering-playbook",
 );
-commandBlock("#discovery", "python3 tools/install_discovery.py /path/to/projects");
+const discoveryOS = $("#discovery-os");
+discoveryOS.onchange = () => {
+  const system = discoveryOS.value;
+  $("#discovery-note").textContent = {
+    macOS: "A login agent watches for folder changes and checks every minute.",
+    Linux: "Requires a systemd user session. A timer checks about once a minute.",
+    Windows: "Run in PowerShell. Task Scheduler checks every minute.",
+  }[system];
+  commandBlock("#discovery", system === "Windows"
+    ? 'py -3 tools/install_discovery.py "C:\\Projects"'
+    : "python3 tools/install_discovery.py /path/to/projects");
+};
+discoveryOS.onchange();
 client.onchange = host.onchange = (event) => {
   const index = event?.target.selectedIndex ?? 0;
   const tool = setup[index];

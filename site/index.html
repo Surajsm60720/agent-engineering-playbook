@@ -200,16 +200,25 @@
               directory and skip this step.
             </p>
             <div id="clone"></div>
-            <h3>Automatic setup on macOS</h3>
+            <h3>Automatic skill discovery</h3>
             <p>
-              Replace /path/to/projects with the folder that holds your projects.
+              Choose your system and replace the example path with your projects folder.
               Run this once from the checkout to add skills to existing projects
               and watch for new ones. Requires Python 3.9 or later.
             </p>
+            <label class="client-row">
+              Operating system
+              <select id="discovery-os">
+                <option>macOS</option>
+                <option>Linux</option>
+                <option>Windows</option>
+              </select>
+            </label>
+            <p id="discovery-note"></p>
             <div id="discovery"></div>
             <p>
               Add <code>--once</code> to scan without a background service.
-              <a class="repo-link" href="https://github.com/Surajsm60720/agent-engineering-playbook/blob/main/personal/SETUP.md#automatic-skill-discovery-on-macos">Setup and removal instructions ↗</a>
+              <a class="repo-link" href="https://github.com/Surajsm60720/agent-engineering-playbook/blob/main/personal/SETUP.md#automatic-skill-discovery">Setup and removal instructions ↗</a>
             </p>
             <h3 id="install-title">Add the plugin</h3>
             <p id="route"></p>

@@ -6,7 +6,7 @@ Version 1.1.0 brings the original engineering, design, and testing workflows tog
 
 Use the [personal profiles](personal/SETUP.md) to keep your own setup tied to this checkout and separate from shared client settings.
 
-On macOS, [enable automatic skill discovery](personal/SETUP.md#automatic-skill-discovery-on-macos) for a directory of projects with one command.
+[Enable automatic skill discovery](personal/SETUP.md#automatic-skill-discovery) for a directory of projects on macOS, Linux or Windows with one command.
 
 ## Start with a project
 

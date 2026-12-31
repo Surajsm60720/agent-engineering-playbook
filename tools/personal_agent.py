@@ -64,27 +64,33 @@ def sync_copies(root):
              if path.is_file() and not path.is_symlink()}
     hashes = {str(path): hashlib.sha256(data).hexdigest() for path, data in files.items()}
     for project in root.resolve().iterdir():
-        destination = project / ".agents/playbook"
-        marker = destination / ".playbook-sync.json"
-        if project.is_symlink() or not marker.is_file():
+        if project.is_symlink() or project.resolve() != project:
             continue
-        if any(path.is_symlink() for path in (destination.parent, destination, marker)):
-            raise ValueError(f"Linked workspace destination: {destination}")
-        previous = json.loads(marker.read_text())
-        for path, data in files.items():
-            target = destination / path
-            if target.resolve() != target:
-                raise ValueError(f"Linked workspace file: {target}")
-            if target.exists():
-                current = hashlib.sha256(target.read_bytes()).hexdigest()
-                if current == hashes[str(path)]:
-                    continue
-                if current != previous.get(str(path)):
-                    raise ValueError(f"Local changes in {target}")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-        marker.write_text(json.dumps(hashes, indent=2) + "\n")
-
+        for name in ("playbook", "skills"):
+            destination = project / ".agents" / name
+            marker = destination / ".playbook-sync.json"
+            if not marker.is_file():
+                continue
+            if marker.resolve() != marker:
+                raise ValueError(f"Linked workspace destination: {destination}")
+            previous = json.loads(marker.read_text())
+            for path, data in files.items():
+                target = destination / path
+                if name == "skills":
+                    if str(path) not in previous:
+                        continue
+                if target.resolve() != target:
+                    raise ValueError(f"Linked workspace file: {target}")
+                if target.exists():
+                    current = hashlib.sha256(target.read_bytes()).hexdigest()
+                    if current == hashes[str(path)]:
+                        continue
+                    if current != previous.get(str(path)):
+                        raise ValueError(f"Local changes in {target}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            updated = hashes if name == "playbook" else {k: v for k, v in hashes.items() if k in previous}
+            marker.write_text(json.dumps(updated, indent=2) + "\n")
 
 def local_routes(state):
     path = state / "routes.json"
@@ -182,21 +188,24 @@ def main():
     state = Path.home() / ".local/share/agent-engineering-playbook"
     routes = local_routes(state)
     parser.add_argument("client", choices=sorted(set(CLIENTS) | routes.keys() | {"sync"}))
-    parser.add_argument("--project", type=Path, default=Path.cwd())
+    parser.add_argument("--project", type=Path)
+    parser.add_argument("--workspace", type=Path, help="Directory of projects to refresh with sync")
     options = parser.parse_args(cli)
+    if options.workspace and options.client != "sync":
+        parser.error("--workspace is only for sync")
     route = routes.get(options.client)
     if options.client == "sync":
         prepare(state, routes)
         for client, settings in routes.items():
             prepare_route(state, client, settings)
-        sync_copies(REPO.parent)
+        sync_copies(options.workspace or REPO.parent)
         print(f"Profiles linked to {REPO}")
         return
     if route is None:
-        project = personal_project(options.project, REPO.parent)
+        project = personal_project(options.project or Path.cwd(), REPO.parent)
         prepare(state, routes)
     else:
-        project = route_project(options.project, route)
+        project = route_project(options.project or Path.cwd(), route)
         prepare_route(state, options.client, route)
     argv, env = launch_spec(options.client, state, project, passthrough, os.environ, route)
     binary = shutil.which(argv[0])

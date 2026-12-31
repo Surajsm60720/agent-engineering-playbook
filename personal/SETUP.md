@@ -10,33 +10,51 @@ A route uses the client’s existing settings by default. Use `unset` to omit en
 
 Run `personal-agent sync` after updating the checkout. It refreshes profile links and workspace copies marked by `.playbook-sync.json`. Resolve any local edits reported during sync before retrying. Start a fresh session to pick up changes.
 
-## Automatic skill discovery on macOS
+## Automatic skill discovery
 
-From the playbook checkout, run this command with Python 3.9 or later. Replace the example path with a dedicated directory containing your projects.
+From the playbook checkout, run the command for your system with Python 3.9 or later. Replace the example path with a dedicated directory containing your projects.
 
-```sh
-python3 tools/install_discovery.py /path/to/projects
-```
+| System | Command | Background service |
+| --- | --- | --- |
+| macOS | `python3 tools/install_discovery.py /path/to/projects` | LaunchAgent |
+| Linux | `python3 tools/install_discovery.py /path/to/projects` | systemd user timer |
+| Windows (PowerShell) | `py -3 tools/install_discovery.py "C:\Projects"` | Task Scheduler via Windows PowerShell |
 
-The installer registers a login agent for your account. It scans existing projects and watches for new ones. Keep the checkout and Python installation in place. To scan once without installing a background service, append `--once`.
+Keep the checkout and Python installation in place. The service scans the immediate child folders at startup and roughly every minute. macOS also watches for folder changes. If you open a project before the first scan finishes, start a fresh session after the next scan.
 
-Create a project directly inside the watched workspace and open it in a compatible client. The agent runs at login, on folder changes and once a minute. If you open a project before the first scan finishes, start a fresh session after the next scan.
+Append `--once` to scan without registering a service. This also works on Linux without a systemd user session.
 
 The agent prepares each eligible project using the checkout as its source.
 
-- Link each skill into `.agents/skills/` for clients that follow symbolic links.
+- Link each skill into `.agents/skills/` for clients that follow symbolic links. Windows uses managed copies when link creation is restricted.
 - Copy the skills into `.agents/playbook/` for clients that require files inside the workspace. Point `.agents/skills.json` at that directory and record file hashes in `.playbook-sync.json`.
 - Add the generated paths to `.git/info/exclude` in standard Git repositories so they stay local.
 
 The scan skips hidden folders, symbolic links, the playbook checkout and projects with an unmanaged skill manifest. It also skips linked destinations and Git worktrees with a `.git` file. Client settings still control which skills appear.
 
-After changing a skill, run `personal-agent sync` to refresh managed copies. Linked skills follow the checkout directly.
+After changing a skill, run `python3 tools/personal_agent.py sync` (Windows: `py -3 tools/personal_agent.py sync`) to refresh managed copies in the directory containing the checkout. For a different directory, append `--workspace` followed by its path. Linked skills follow the checkout directly.
 
-To stop discovery, unload the agent and remove its definition. Existing project files stay in place.
+To stop discovery, use the commands for your system. Existing project files stay in place.
+
+**macOS**
 
 ```sh
 launchctl bootout "gui/$(id -u)/local.playbook.discovery"
 rm ~/Library/LaunchAgents/local.playbook.discovery.plist
+```
+
+**Linux**
+
+```sh
+systemctl --user disable --now local.playbook.discovery.timer
+rm "${XDG_CONFIG_HOME:-$HOME/.config}"/systemd/user/local.playbook.discovery.{timer,service}
+systemctl --user daemon-reload
+```
+
+**Windows (PowerShell)**
+
+```powershell
+Unregister-ScheduledTask -TaskName local.playbook.discovery -Confirm:$false
 ```
 
 ## Checkpoint, resume, and audit
