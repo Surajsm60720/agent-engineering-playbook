@@ -72,3 +72,10 @@ class ExecutionTests(unittest.TestCase):
                     self.assertIn("Follow the assigned scope", entry.read_text())
                 with self.assertRaises(FileExistsError):
                     roles.scoped_roles(plan, out)
+
+    def test_explicit_ten_child_policy(self):
+        self.policy["limits"].update(concurrentChildren=10, totalChildStarts=15, reservedReviewStarts=5)
+        launcher.execution_args(self.policy, "orchestrator", ["-p", "test"])
+        self.policy["limits"]["concurrentChildren"] = 11
+        with self.assertRaises(ValueError):
+            launcher.execution_args(self.policy, "orchestrator", ["-p", "test"])

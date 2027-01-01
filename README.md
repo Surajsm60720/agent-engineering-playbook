@@ -51,7 +51,7 @@ The personal profiles include the [context and usage standard](personal/CONTEXT.
 
 ## Use Workhorse for complex implementation
 
-Add `--pack workhorse` to a project install, or use the skill from the full plugin. Start with `$workhorse` in Codex. The [Workhorse standard](plugins/personal-engineering/skills/workhorse/WORKHORSE.md) builds on the existing implementation, UI/UX, QA, and regression workflows. It adds an orchestrator-led evaluation suite, up to five parallel agents by default with a ceiling of seven, an independent judge, and an offline manual review with logged feedback.
+Add `--pack workhorse` to a project install, or use the skill from the full plugin. Start with `$workhorse` in Codex. The [Workhorse standard](plugins/personal-engineering/skills/workhorse/WORKHORSE.md) builds on the existing implementation, UI/UX, QA, and regression workflows. It adds an orchestrator-led evaluation suite, up to five parallel agents by default with a ceiling of seven (up to ten with an explicit execution policy), an independent judge, and an offline manual review with logged feedback.
 
 ## Use it in a session
 

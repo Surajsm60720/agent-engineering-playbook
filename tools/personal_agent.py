@@ -199,7 +199,7 @@ def execution_args(plan, role, args):
     if (not isinstance(limits, dict) or set(limits) != {"concurrentChildren", "totalChildStarts",
                                                        "reservedReviewStarts", "retriesPerTask"}
             or any(type(v) is not int or v < 0 for v in limits.values())
-            or not 0 < limits["concurrentChildren"] <= min(7, limits["totalChildStarts"])
+            or not 0 < limits["concurrentChildren"] <= min(10, limits["totalChildStarts"])
             or limits["reservedReviewStarts"] > limits["totalChildStarts"]):
         raise ValueError("Invalid or disabled child budget")
     rules = ("Execution policy active. " + json.dumps(limits, sort_keys=True) +
@@ -266,6 +266,8 @@ def main():
         project = route_project(options.project or Path.cwd(), route)
         prepare_route(state, options.client, route)
     argv, env = launch_spec(options.client, state, project, passthrough, os.environ, route)
+    if options.execution:
+        env["PERSONAL_EXECUTION_MANAGED"] = "1"
     binary = shutil.which(argv[0])
     if binary is None:
         raise ValueError(f"Executable missing from PATH: {argv[0]}")

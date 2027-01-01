@@ -37,7 +37,7 @@ When supplied, reserve each external start through the scheduler against the cur
 
 ## 2. Implementation workers
 
-Use **up to five concurrent child agents by default** for independent work. **Seven is the ceiling** for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.
+Use **up to five concurrent child agents by default** for independent work. Without an execution policy the ceiling is seven. An explicitly supplied execution policy may set a different ceiling up to ten for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.
 
 Size concurrency to the work. Subtract occupied slots from both host and run limits. For heavy jobs, bound new workers by available memory after reserves divided by peak memory per job, rounded down. Serialize access to shared devices and build directories. If capacity is unknown, start one heavy job and measure before adding more. Queue work when capacity runs out.
 
@@ -96,5 +96,5 @@ The helper validates the run, candidate, packet contents, and case IDs before sa
 ## Ready-to-use prompt
 
 ```text
-Use the Workhorse standard. Act as the orchestrator and write the acceptance and evaluation suite first. Fan out independent implementation slices, with five concurrent agents by default and seven as the maximum. Integrate the candidate, assign fresh verification and an independent judge, then give me the offline HTML manual review and record feedback from it. Keep your report tied to the exact candidate and actual evidence.
+Use the Workhorse standard. Act as the orchestrator and write the acceptance and evaluation suite first. Fan out independent implementation slices, with five concurrent agents by default and seven as the maximum unless the active execution policy sets a ceiling of up to ten. Integrate the candidate, assign fresh verification and an independent judge, then give me the offline HTML manual review and record feedback from it. Keep your report tied to the exact candidate and actual evidence.
 ```
