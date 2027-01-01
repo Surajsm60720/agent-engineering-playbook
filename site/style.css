@@ -649,6 +649,12 @@ details[open] summary:after {
 .steps h3 {
   margin-bottom: 20px;
 }
+#execution {
+  padding-bottom: 20px;
+}
+#execution h3 {
+  margin-top: 28px;
+}
 .steps .scenario {
   padding: 16px 18px;
   border-radius: 10px;

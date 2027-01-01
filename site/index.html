@@ -130,13 +130,38 @@
               An offline checklist lets you try each flow and record missed
               cases for the next run.
             </p>
+            <details id="execution">
+              <summary>Set limits for a run</summary>
+              <p>
+                An optional plan assigns models to roles and limits concurrent
+                workers, total starts and retries. Reserve starts for independent
+                review. An external scheduler tracks the budget.
+              </p>
+              <p class="scenario">
+                Three workers are running and the limit is three. A fourth
+                request waits. It counts against the budget only when it starts.
+              </p>
+              <p>
+                For a single Antigravity CLI prompt, use a trusted local plan.
+                If a reviewer’s assigned model is unavailable, report the block.
+              </p>
+              <div id="run-plan"></div>
+              <h3>Export role settings</h3>
+              <p>
+                For Codex, Claude Code or OpenCode, export a separate set of
+                roles to a new directory outside the repository. The default
+                roles stay intact.
+              </p>
+              <div id="export-roles"></div>
+              <a class="repo-link" href="https://github.com/Surajsm60720/agent-engineering-playbook/blob/main/personal/SETUP.md#optional-execution-policy">Read the execution guide ↗</a>
+            </details>
           </div>
         </div>
         <div class="wrap split quiz">
           <div>
             <h3>Try an agent eval</h3>
             <p>
-              One of five scenarios checks whether an agent can identify the
+              One of eight scenarios checks whether an agent can identify the
               work that delays completion.
             </p>
           </div>

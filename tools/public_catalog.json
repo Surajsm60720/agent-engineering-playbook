@@ -37,7 +37,7 @@
     ],
     "coordinate-reviewers": [
       "Fan out independent testers or reviewers for high-risk changes, multi-surface features, or broad regression work, with a serial fallback.",
-      "Assign distinct questions to reviewers working against the same revision. Give each a scope and evidence format, isolate shared resources and reconcile conflicting findings.",
+      "Assign distinct questions to reviewers working against the same revision. Give each a scope and evidence format, isolate shared resources and reconcile conflicting findings. If an assigned route is unavailable, report the block unless an alternative is approved.",
       "Coordinate an accessibility pass and an API compatibility review for this checkout change."
     ],
     "maintain-context-wiki": [
@@ -52,7 +52,7 @@
     ],
     "harden-agent-workflow": [
       "Run agent evals, fix a recurring agent mistake by proving and enforcing the repo contract, or simplify agent-facing instructions that duplicate enforceable rules.",
-      "Turn repeated mistakes into replayable cases. Compare a known failure with a valid response, then choose a focused guard or instruction. The included runner scores five decision scenarios.",
+      "Turn repeated mistakes into replayable cases. Compare a known failure with a valid response, then choose a focused guard or instruction. The included runner scores eight scenarios, including capacity limits, unavailable reviewers and model verification.",
       "Turn stale test evidence into a regression case and check both passing and failing examples."
     ],
     "structure-technical-docs": [
@@ -162,12 +162,12 @@
     ],
     "context-audit": [
       "Diagnose slow tool calls, context growth or a usage spike in a coding session using available measurements.",
-      "Compare available usage figures across requests and separate cache reuse from new input. For slow tools, trace dependencies and count only the delay that affects completion.",
+      "Compare available usage figures across requests and separate cache reuse from new input. For slow tools, trace dependencies and count only the delay that affects completion. Verify the worker model and effort from runtime evidence.",
       "Explain the wait in this build trace and estimate what parallelizing the calls would save."
     ],
     "workhorse": [
       "Coordinate substantial implementation work with parallel task ownership, independent verification, evidence-based grading, and a local HTML manual review. Use for workhorse mode or when the user requests this workflow.",
-      "The coordinator defines acceptance cases, sizes worker batches to available resources and integrates the result. Independent reviewers and a judge check the candidate before a manual walkthrough.",
+      "The coordinator defines acceptance cases, sizes worker batches to available resources and integrates the result. An optional execution policy reserves starts for independent review and counts retries. Reviewers and a judge check the candidate before a manual walkthrough.",
       "Coordinate the offline sync feature and verify reconnection, conflicts and existing edits."
     ]
   },

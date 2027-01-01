@@ -286,6 +286,14 @@ commandBlock(
   "#clone",
   "git clone https://github.com/Surajsm60720/agent-engineering-playbook.git &&\ncd agent-engineering-playbook",
 );
+commandBlock(
+  "#run-plan",
+  'personal-agent agy --execution /path/to/plan.json -- -p "Inspect the requested change"',
+);
+commandBlock(
+  "#export-roles",
+  "python3 tools/sync_roles.py --execution /path/to/roles.json --output /path/to/new-directory",
+);
 const discoveryOS = $("#discovery-os");
 discoveryOS.onchange = () => {
   const system = discoveryOS.value;
@@ -537,7 +545,7 @@ const stages = [
   "Repeat on a phone in airplane mode. If the body disappears, record the device and steps for the next regression check.",
 ];
 document
-  .querySelectorAll(".steps h3:not(:first-child)")
+  .querySelectorAll(".steps > h3:not(:first-child)")
   .forEach((heading, index) => {
     const text = heading.nextElementSibling;
     const step = document.createElement("details");
