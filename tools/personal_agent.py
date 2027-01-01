@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -179,6 +180,50 @@ def launch_spec(client, state, project, args, inherited, route=None):
             "--extensions-dir", str(profile / "extensions"), str(project)], env
 
 
+def execution_args(plan, role, args):
+    """Resolve a data-only Antigravity launch without changing host defaults."""
+    if not isinstance(plan, dict) or set(plan) != {"host", "planner", "executor", "selector", "limits", "children"}:
+        raise ValueError("Invalid execution plan")
+    if plan["host"] != "antigravity-cli" or len(args) != 2 or args[0] not in ("-p", "--print"):
+        raise ValueError("Execution plan requires agy with a single --print prompt")
+    for key in ("planner", "executor", "selector"):
+        value = plan[key]
+        if (not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}", value)
+                or value.lower() in {"inherit", "auto", "default"}):
+            raise ValueError("Missing explicit model")
+    pair = {key: plan[key] for key in ("planner", "executor")}
+    if (pair["planner"] == pair["executor"] or "orchestrator" not in plan["selector"]
+            or any("orchestrator" in value for value in pair.values())):
+        raise ValueError("Invalid orchestrator pair")
+    limits = plan["limits"]
+    if (not isinstance(limits, dict) or set(limits) != {"concurrentChildren", "totalChildStarts",
+                                                       "reservedReviewStarts", "retriesPerTask"}
+            or any(type(v) is not int or v < 0 for v in limits.values())
+            or not 0 < limits["concurrentChildren"] <= min(7, limits["totalChildStarts"])
+            or limits["reservedReviewStarts"] > limits["totalChildStarts"]):
+        raise ValueError("Invalid or disabled child budget")
+    rules = ("Execution policy active. " + json.dumps(limits, sort_keys=True) +
+             ". Never claim an effective model from configuration alone. ")
+    if role == "orchestrator":
+        flags = ["--model", plan["selector"], "--settings", json.dumps({"orchestrator": pair})]
+        rules += ("Only the orchestrator delegates. Use the configured executor for edits. "
+                  "Require a scheduler reservation for every external child, including retries. "
+                  "Queue when full. Block unavailable routes. Never substitute an inherited model. "
+                  "Reserve independent review and judging. A failed required check prevents a pass. ")
+    else:
+        roles = json.loads((REPO / "tools/role-data.json").read_text())
+        roles["implementation-worker"] = ["Implementation", "Edit only the assigned slice and run its check."]
+        if role not in roles:
+            raise ValueError("Unknown child role")
+        child = plan["children"].get(role) if isinstance(plan["children"], dict) else None
+        if (not isinstance(child, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}", child)
+                or child.lower() in {"inherit", "auto", "default"} or "orchestrator" in child.lower()):
+            raise ValueError("An explicit child model is required")
+        flags = ["--no-server", "--model", child]
+        rules += f"Act as {role}. Do not delegate. " + roles[role][1]
+    return [*flags, "-p", rules + "\n\nTask\n" + args[1]]
+
+
 def main():
     cli, passthrough = sys.argv[1:], []
     if "--" in cli:
@@ -187,13 +232,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     state = Path.home() / ".local/share/agent-engineering-playbook"
     routes = local_routes(state)
-    parser.add_argument("client", choices=sorted(set(CLIENTS) | routes.keys() | {"sync"}))
+    parser.add_argument("client", choices=sorted(set(CLIENTS) | routes.keys() | {"sync", "agy"}))
     parser.add_argument("--project", type=Path)
     parser.add_argument("--workspace", type=Path, help="Directory of projects to refresh with sync")
+    parser.add_argument("--execution", type=Path, help="Explicit local Antigravity execution plan")
+    parser.add_argument("--role", help="Assigned role for a scheduled session")
     options = parser.parse_args(cli)
+    if options.role and not options.execution:
+        parser.error("--role requires --execution")
+    if options.execution:
+        if options.client != "agy":
+            parser.error("--execution requires agy")
+        plan = json.loads(options.execution.read_text(encoding="utf-8"))
+        passthrough = execution_args(plan, options.role or "orchestrator", passthrough)
     if options.workspace and options.client != "sync":
         parser.error("--workspace is only for sync")
     route = routes.get(options.client)
+    if options.client == "agy" and route is None:
+        if not options.execution:
+            parser.error("Provide --execution or configure a local agy route")
+        route = {}
     if options.client == "sync":
         prepare(state, routes)
         for client, settings in routes.items():

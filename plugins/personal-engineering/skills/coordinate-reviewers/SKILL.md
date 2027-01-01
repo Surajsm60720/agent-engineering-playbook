@@ -12,3 +12,5 @@ description: Fan out independent testers or reviewers for high-risk changes, mul
 5. Reconcile findings yourself. Resolve disagreements with current source or a runnable check. Re-run material gates after fixes on the new revision. Record each role, evidence, result, and unverified coverage.
 
 Use the [brief and evidence template](references/brief.md) for independent runs.
+
+When a policy is active, check the assigned route and reserve a fresh session before each review. Queue at capacity. If a named agent can only inherit, use an explicitly routed separate session when available or report the independent lane blocked.

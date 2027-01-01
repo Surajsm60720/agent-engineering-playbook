@@ -31,6 +31,10 @@ The main session owns the requirements and evidence. Before starting workers:
 
 Record each row as pending until it has actual evidence. Use a test that can fail when the requirement is broken. If you materially change the criteria, log why and have the affected verification rerun. Keep the original acceptance criteria visible to the judge.
 
+### Optional execution policy
+
+When supplied, reserve each external start through the scheduler against the current candidate. Count retries and keep the review reserve available. Queue temporary contention, block unavailable routes, and escalate only after an evidenced failure on an approved route. A configured built-in executor does not establish an independent review session.
+
 ## 2. Implementation workers
 
 Use **up to five concurrent child agents by default** for independent work. **Seven is the ceiling** for all live child agents in the run, including verifiers and the judge. A lower host limit wins. The orchestrator does not occupy a child slot. Run additional work in waves and use fewer workers when the task graph provides fewer independent slices.

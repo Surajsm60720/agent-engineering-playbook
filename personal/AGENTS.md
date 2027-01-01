@@ -7,3 +7,5 @@
 - Use focused specialist skills as the work requires. For complex implementation, use Workhorse when requested or when its independent lanes add value. Keep checks and manual feedback tied to the actual candidate.
 - For a substantial pause, use checkpoint. In a fresh session, use resume-work to validate the handoff against Git. Use context-audit to diagnose usage spikes.
 - Keep commands, architecture constraints, and durable decisions near the project. When a project has a wiki, use its index to find the current source and verify consequential claims there.
+
+- When an execution policy is supplied, resolve the host and task route before delegation. Honor the shared start and review budgets, and report unsupported routes. Without a policy use the existing workflow.

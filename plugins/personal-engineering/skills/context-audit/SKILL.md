@@ -18,3 +18,5 @@ Use a bounded trace from the current personal task. For each slow step capture t
 Rank delays by time they add to completion. Overlapping calls lasting 12 and 8 seconds with a shared start block for 12 seconds. Removing the shorter call saves zero wall time. Check repeated reads, serial independent calls, polling, and cache misses. Reuse results only while inputs and permissions match.
 
 For each leading delay give observed time, evidence for the cause, likely saving, risk and a way to reproduce it. For deployed apps include requests per action, transferred bytes and cost per successful action when available. Validate a change on matched workloads with validate-benchmark. Count retries and check output parity.
+
+For policy runs, compare requested routes with client evidence. Treat unobserved model or effort as unknown. Count retries and failures by pool. Use non-overlapping request deltas and keep missing measurements unknown. Never infer quota percentages from tokens.

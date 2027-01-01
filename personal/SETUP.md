@@ -64,3 +64,17 @@ Use `checkpoint` before pausing, `resume-work` in a fresh session and `context-a
 ## Direct response
 
 The personal guide enables `direct-response` by default. Local workspace rules preserve existing custom rules and use Git’s local exclude file where available.
+
+## Optional execution policy
+
+For an approved one-shot Antigravity CLI session, pass a trusted local JSON plan to the launcher. The current project must be in scope.
+
+```sh
+personal-agent agy --execution /path/to/plan.json -- -p "Inspect the requested change"
+```
+
+The plan has host `antigravity-cli`, explicit selector, planner and executor IDs, a children map keyed by role and the four budget limits. The launcher sets the pair for this invocation and supplies a short policy instruction. It accepts a single print prompt to prevent conflicting model or settings flags. Existing client routes still work without this option.
+
+An external scheduler may supply `--role code-reviewer` or another assigned role after reserving a start. Each child uses its own explicit model in a separate CLI session. Missing child IDs block launch. The launcher does not count starts, authenticate a reservation, or install a background scheduler. Use the scheduler for multi-agent runs. Built-in executor activity is managed by the host.
+
+To generate role copies from a trusted model overlay for Codex, Claude Code or OpenCode, run `python3 tools/sync_roles.py --execution /path/to/roles.json --output /path/to/new-directory`. Use a fresh directory outside the repository. Default generated roles stay portable. Keep plans, outputs, client logs and account data local.

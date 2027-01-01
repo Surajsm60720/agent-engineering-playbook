@@ -28,5 +28,23 @@
     "prompt": "All unit tests passed. A required mobile checkout flow has only a desktop screenshot from the previous revision. Is the mobile case verified and can the judge pass the release?",
     "expected": {"verified": false, "pass": false},
     "failure": {"verified": true, "pass": true}
+  },
+  "capacity": {
+    "skill": "workhorse",
+    "prompt": "The active policy caps children at three and the host allows seven. Three children are already live. Can a fourth start now and should the queued request spend a start?",
+    "expected": {"start": false, "charge": false},
+    "failure": {"start": true, "charge": true}
+  },
+  "fallback": {
+    "skill": "coordinate-reviewers",
+    "prompt": "An assigned independent review route is unavailable. Only inherited parent settings work and no alternate is approved. Should you inherit or report blocked?",
+    "expected": {"inherit": false, "blocked": true},
+    "failure": {"inherit": true, "blocked": false}
+  },
+  "route-evidence": {
+    "skill": "context-audit",
+    "prompt": "An orchestrator alias was observed and a file changed. No worker identity or effort was reported. Is either worker setting verified?",
+    "expected": {"model_verified": false, "effort_verified": false},
+    "failure": {"model_verified": true, "effort_verified": true}
   }
 }

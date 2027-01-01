@@ -17,3 +17,5 @@ Run `python3 evals.py` from this skill directory. Give only its output to a fres
 The cache example uses anonymized request counts. Other cases simulate risks. Add a sanitized prompt, expected fields and a known bad answer to cases.json when a failure recurs. Keep a separate unseen example for comparison. These probes measure decisions. Verify tool execution separately with a disposable project when behavior depends on files or a running app.
 
 Compare the same cases in clean sessions before and after one change. Record host, model, skill revision, score, failed IDs, elapsed time and available token counts locally. Repeat variable results and keep required failures visible regardless of the total.
+
+For routing changes, replay the capacity, fallback and model evidence cases. Verify the effective client request separately. A correct answer alone does not prove enforcement.
